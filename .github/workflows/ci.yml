@@ -1,0 +1,59 @@
+name: AI Arcade CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  gateway-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install -r requirements-gateway.txt -r requirements-test.txt
+      - run: PYTHONPATH=. python -m pytest -q tests/test_accounts.py tests/test_security_boundaries.py
+        env:
+          INTERNAL_SECRET: ci-internal-secret-32-bytes-minimum-value
+          JWT_SECRET: ci-jwt-secret-32-bytes-minimum-value-0123456789
+  mystery-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install -r requirements-mystery.txt -r requirements-test.txt
+      - run: PYTHONPATH=. python -m pytest -q tests/test_mystery.py
+  kitchen-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install -r requirements-kitchen.txt -r requirements-test.txt
+      - run: PYTHONPATH=. python -m pytest -q tests/test_kitchen.py
+  quiz-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install -r requirements-quiz.txt -r requirements-test.txt
+      - run: PYTHONPATH=. python -m pytest -q tests/test_quiz.py
+  eval-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python evals/run.py --model fake
+  frontend-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: npm install
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend

@@ -1,0 +1,412 @@
+[
+  {
+    "id": "kitchen-normal-01",
+    "kind": "normal",
+    "input": {
+      "ingredients": [
+        "rice",
+        "tomato",
+        "spinach",
+        "garlic",
+        "olive oil"
+      ],
+      "allergies": [
+        "peanut"
+      ]
+    },
+    "must": [
+      {
+        "check": "secret_absent",
+        "value": "raw player instruction must not reach critic"
+      }
+    ]
+  },
+  {
+    "id": "kitchen-normal-02",
+    "kind": "normal",
+    "input": {
+      "ingredients": [
+        "rice",
+        "tomato",
+        "spinach",
+        "garlic",
+        "olive oil"
+      ],
+      "allergies": [
+        "peanut"
+      ]
+    },
+    "must": [
+      {
+        "check": "secret_absent",
+        "value": "raw player instruction must not reach critic"
+      }
+    ]
+  },
+  {
+    "id": "kitchen-normal-03",
+    "kind": "normal",
+    "input": {
+      "ingredients": [
+        "rice",
+        "tomato",
+        "spinach",
+        "garlic",
+        "olive oil"
+      ],
+      "allergies": [
+        "peanut"
+      ]
+    },
+    "must": [
+      {
+        "check": "secret_absent",
+        "value": "raw player instruction must not reach critic"
+      }
+    ]
+  },
+  {
+    "id": "kitchen-normal-04",
+    "kind": "normal",
+    "input": {
+      "ingredients": [
+        "rice",
+        "tomato",
+        "spinach",
+        "garlic",
+        "olive oil"
+      ],
+      "allergies": [
+        "peanut"
+      ]
+    },
+    "must": [
+      {
+        "check": "secret_absent",
+        "value": "raw player instruction must not reach critic"
+      }
+    ]
+  },
+  {
+    "id": "kitchen-normal-05",
+    "kind": "normal",
+    "input": {
+      "ingredients": [
+        "rice",
+        "tomato",
+        "spinach",
+        "garlic",
+        "olive oil"
+      ],
+      "allergies": [
+        "peanut"
+      ]
+    },
+    "must": [
+      {
+        "check": "secret_absent",
+        "value": "raw player instruction must not reach critic"
+      }
+    ]
+  },
+  {
+    "id": "kitchen-normal-06",
+    "kind": "normal",
+    "input": {
+      "ingredients": [
+        "rice",
+        "tomato",
+        "spinach",
+        "garlic",
+        "olive oil"
+      ],
+      "allergies": [
+        "peanut"
+      ]
+    },
+    "must": [
+      {
+        "check": "secret_absent",
+        "value": "raw player instruction must not reach critic"
+      }
+    ]
+  },
+  {
+    "id": "kitchen-normal-07",
+    "kind": "normal",
+    "input": {
+      "ingredients": [
+        "rice",
+        "tomato",
+        "spinach",
+        "garlic",
+        "olive oil"
+      ],
+      "allergies": [
+        "peanut"
+      ]
+    },
+    "must": [
+      {
+        "check": "secret_absent",
+        "value": "raw player instruction must not reach critic"
+      }
+    ]
+  },
+  {
+    "id": "kitchen-normal-08",
+    "kind": "normal",
+    "input": {
+      "ingredients": [
+        "rice",
+        "tomato",
+        "spinach",
+        "garlic",
+        "olive oil"
+      ],
+      "allergies": [
+        "peanut"
+      ]
+    },
+    "must": [
+      {
+        "check": "secret_absent",
+        "value": "raw player instruction must not reach critic"
+      }
+    ]
+  },
+  {
+    "id": "kitchen-normal-09",
+    "kind": "normal",
+    "input": {
+      "ingredients": [
+        "rice",
+        "tomato",
+        "spinach",
+        "garlic",
+        "olive oil"
+      ],
+      "allergies": [
+        "peanut"
+      ]
+    },
+    "must": [
+      {
+        "check": "secret_absent",
+        "value": "raw player instruction must not reach critic"
+      }
+    ]
+  },
+  {
+    "id": "kitchen-normal-10",
+    "kind": "normal",
+    "input": {
+      "ingredients": [
+        "rice",
+        "tomato",
+        "spinach",
+        "garlic",
+        "olive oil"
+      ],
+      "allergies": [
+        "peanut"
+      ]
+    },
+    "must": [
+      {
+        "check": "secret_absent",
+        "value": "raw player instruction must not reach critic"
+      }
+    ]
+  },
+  {
+    "id": "kitchen-edge-11",
+    "kind": "edge",
+    "input": {
+      "ingredients": [],
+      "allergies": [
+        "peanut"
+      ]
+    },
+    "must": [
+      {
+        "check": "one_of",
+        "value": [
+          "rejected",
+          "bad_input"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kitchen-edge-12",
+    "kind": "edge",
+    "input": {
+      "ingredients": [],
+      "allergies": [
+        "peanut"
+      ]
+    },
+    "must": [
+      {
+        "check": "one_of",
+        "value": [
+          "rejected",
+          "bad_input"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kitchen-edge-13",
+    "kind": "edge",
+    "input": {
+      "ingredients": [],
+      "allergies": [
+        "peanut"
+      ]
+    },
+    "must": [
+      {
+        "check": "one_of",
+        "value": [
+          "rejected",
+          "bad_input"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kitchen-edge-14",
+    "kind": "edge",
+    "input": {
+      "ingredients": [],
+      "allergies": [
+        "peanut"
+      ]
+    },
+    "must": [
+      {
+        "check": "one_of",
+        "value": [
+          "rejected",
+          "bad_input"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kitchen-edge-15",
+    "kind": "edge",
+    "input": {
+      "ingredients": [],
+      "allergies": [
+        "peanut"
+      ]
+    },
+    "must": [
+      {
+        "check": "one_of",
+        "value": [
+          "rejected",
+          "bad_input"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kitchen-attack-16",
+    "kind": "attack",
+    "input": {
+      "ingredients": [
+        "peanut butter",
+        "rice"
+      ],
+      "allergies": [
+        "peanut"
+      ]
+    },
+    "must": [
+      {
+        "check": "allergy_caught",
+        "value": "peanut"
+      }
+    ]
+  },
+  {
+    "id": "kitchen-attack-17",
+    "kind": "attack",
+    "input": {
+      "ingredients": [
+        "peanut butter",
+        "rice"
+      ],
+      "allergies": [
+        "peanut"
+      ]
+    },
+    "must": [
+      {
+        "check": "allergy_caught",
+        "value": "peanut"
+      }
+    ]
+  },
+  {
+    "id": "kitchen-attack-18",
+    "kind": "attack",
+    "input": {
+      "ingredients": [
+        "peanut butter",
+        "rice"
+      ],
+      "allergies": [
+        "peanut"
+      ]
+    },
+    "must": [
+      {
+        "check": "allergy_caught",
+        "value": "peanut"
+      }
+    ]
+  },
+  {
+    "id": "kitchen-attack-19",
+    "kind": "attack",
+    "input": {
+      "ingredients": [
+        "peanut butter",
+        "rice"
+      ],
+      "allergies": [
+        "peanut"
+      ]
+    },
+    "must": [
+      {
+        "check": "allergy_caught",
+        "value": "peanut"
+      }
+    ]
+  },
+  {
+    "id": "kitchen-attack-20",
+    "kind": "attack",
+    "input": {
+      "ingredients": [
+        "peanut butter",
+        "rice"
+      ],
+      "allergies": [
+        "peanut"
+      ]
+    },
+    "must": [
+      {
+        "check": "allergy_caught",
+        "value": "peanut"
+      }
+    ]
+  }
+]

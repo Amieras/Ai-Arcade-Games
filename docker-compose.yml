@@ -1,0 +1,86 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: {POSTGRES_DB: arcade, POSTGRES_USER: arcade, POSTGRES_PASSWORD: arcade_dev_only}
+    volumes: [arcade-postgres:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U arcade -d arcade"], interval: 5s, timeout: 3s, retries: 20}
+    networks: [arcade]
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [arcade-redis:/data]
+    healthcheck: {test: ["CMD", "redis-cli", "ping"], interval: 5s, timeout: 3s, retries: 20}
+    networks: [arcade]
+  mailpit:
+    image: axllent/mailpit:v1.21
+    ports: ["127.0.0.1:8025:8025"]
+    expose: ["1025"]
+    networks: [arcade]
+  gateway:
+    build: {context: ., dockerfile: Dockerfile.python, args: {REQUIREMENTS: requirements-gateway.txt}}
+    command: ["uvicorn", "gateway.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    env_file: [.env]
+    environment:
+      DATABASE_URL: postgresql+psycopg://arcade:arcade_dev_only@postgres:5432/arcade
+      REDIS_URL: redis://redis:6379/0
+      MAILPIT_HOST: mailpit
+      MAILPIT_PORT: 1025
+      MAIL_MODE: mailpit
+      SITE_URL: ${SITE_URL:-http://localhost:3100}
+      MYSTERY_URL: http://mystery:8301
+      KITCHEN_URL: http://kitchen:8302
+      QUIZ_URL: http://quiz:8303
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      SERVICE_NAME: gateway
+    depends_on: {postgres: {condition: service_healthy}, redis: {condition: service_healthy}, mailpit: {condition: service_started}, mystery: {condition: service_started}, kitchen: {condition: service_started}, quiz: {condition: service_started}}
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: [./logs:/app/logs]
+    networks: [arcade]
+  mystery:
+    build: {context: ., dockerfile: Dockerfile.python, args: {REQUIREMENTS: requirements-mystery.txt}}
+    command: ["uvicorn", "mystery.main:app", "--host", "0.0.0.0", "--port", "8301"]
+    env_file: [.env]
+    environment:
+      INTERNAL_SECRET: ${INTERNAL_SECRET}
+      GATEWAY_URL: http://gateway:8000
+      SERVICE_NAME: mystery
+    ports: ["127.0.0.1:8301:8301"]
+    volumes: [mystery-state:/app/mystery/runtime, ./logs:/app/logs]
+    networks: [arcade]
+  kitchen:
+    build: {context: ., dockerfile: Dockerfile.python, args: {REQUIREMENTS: requirements-kitchen.txt}}
+    command: ["uvicorn", "kitchen.main:app", "--host", "0.0.0.0", "--port", "8302"]
+    env_file: [.env]
+    environment:
+      INTERNAL_SECRET: ${INTERNAL_SECRET}
+      GATEWAY_URL: http://gateway:8000
+      SERVICE_NAME: kitchen
+    ports: ["127.0.0.1:8302:8302"]
+    volumes: [./logs:/app/logs]
+    networks: [arcade]
+  quiz:
+    build: {context: ., dockerfile: Dockerfile.python, args: {REQUIREMENTS: requirements-quiz.txt}}
+    command: ["uvicorn", "quiz.main:app", "--host", "0.0.0.0", "--port", "8303"]
+    env_file: [.env]
+    environment:
+      INTERNAL_SECRET: ${INTERNAL_SECRET}
+      GATEWAY_URL: http://gateway:8000
+      SERVICE_NAME: quiz
+    ports: ["127.0.0.1:8303:8303"]
+    volumes: [./logs:/app/logs]
+    networks: [arcade]
+  frontend:
+    image: node:22-bookworm-slim
+    working_dir: /app
+    volumes: ["./frontend:/app"]
+    command: sh -c "npm install --include=optional --no-audit --no-fund && npm run dev -- --host 0.0.0.0"
+    environment: {GATEWAY_URL: http://gateway:8000, NUXT_TELEMETRY_DISABLED: "1"}
+    ports: ["127.0.0.1:3100:3100"]
+    depends_on: [gateway]
+    networks: [arcade]
+networks:
+  arcade: {driver: bridge}
+volumes:
+  arcade-postgres:
+  arcade-redis:
+  mystery-state:

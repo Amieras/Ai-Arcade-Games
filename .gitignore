@@ -1,0 +1,34 @@
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+**/.venv/
+venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+.nuxt/
+.output/
+dist/
+build/
+
+# Databases and logs
+*.db
+*.sqlite*
+*.log
+logs/
+mystery/runtime/
+
+# Editor and OS
+.DS_Store
+.vscode/

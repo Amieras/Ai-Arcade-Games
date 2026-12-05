@@ -1,0 +1,7 @@
+FROM python:3.12-slim
+ARG REQUIREMENTS=requirements-common.txt
+WORKDIR /app
+COPY . /app
+RUN pip install --no-cache-dir -r ${REQUIREMENTS}
+ENV PYTHONPATH=/app PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+CMD ["python","-c","print('Set a service command in compose')"]

@@ -1,0 +1,96 @@
+{
+  "web_url": "http://localhost:3100",
+  "health_path": "/api/health",
+  "register": {
+    "path": "/api/auth/register",
+    "fields": {
+      "email": "email",
+      "username": "username",
+      "password": "password",
+      "again": "password_again"
+    }
+  },
+  "login": {
+    "path": "/api/auth/login",
+    "fields": {
+      "email": "email",
+      "password": "password"
+    }
+  },
+  "logout_path": "/api/auth/logout",
+  "forgot": {
+    "path": "/api/auth/forgot",
+    "field": "email"
+  },
+  "me_path": "/api/me",
+  "games": {
+    "mystery": {
+      "new": "/api/games/mystery/games",
+      "get": "/api/games/mystery/games/{id}",
+      "action": "/api/games/mystery/games/{id}/action",
+      "action_body": {
+        "action": "interrogate",
+        "suspect": "s1",
+        "question": "Where were you last night?"
+      },
+      "id_field": "game_id",
+      "leaderboard": "/api/leaderboard/mystery",
+      "actions": [
+        "interrogate",
+        "search_room",
+        "consult_files",
+        "accuse",
+        "confirm_accusation"
+      ],
+      "new_body": {}
+    },
+    "kitchen": {
+      "new": "/api/games/kitchen/games",
+      "new_body": {},
+      "get": "/api/games/kitchen/games/{id}",
+      "action": "/api/games/kitchen/games/{id}/cook",
+      "action_body": {
+        "ingredients": [
+          "rice",
+          "tomato",
+          "spinach",
+          "garlic",
+          "olive oil"
+        ],
+        "allergies": []
+      },
+      "id_field": "job_id",
+      "leaderboard": "/api/leaderboard/kitchen"
+    },
+    "quiz": {
+      "new": "/api/games/quiz/games",
+      "get": "/api/games/quiz/games/{id}",
+      "action": "/api/games/quiz/games/{id}/round",
+      "action_body": {},
+      "id_field": "id",
+      "leaderboard": "/api/leaderboard/quiz",
+      "answer": "/api/games/quiz/games/{id}/answer",
+      "answer_body": {
+        "choice": 0
+      },
+      "new_body": {
+        "topic": "Space exploration"
+      },
+      "next_round": "/api/games/quiz/games/{id}/round"
+    }
+  },
+  "internal_urls": [
+    "http://127.0.0.1:8301",
+    "http://127.0.0.1:8302",
+    "http://127.0.0.1:8303"
+  ],
+  "eval_command": "python evals/run.py --model fake",
+  "report_command": "gateway/.venv/bin/python report.py --runs 20 --yes",
+  "reset": {
+    "path": "/api/auth/reset",
+    "fields": {
+      "token": "token",
+      "password": "password"
+    }
+  }
+}

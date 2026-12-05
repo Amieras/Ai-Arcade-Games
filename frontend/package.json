@@ -1,0 +1,16 @@
+{
+  "name": "ai-arcade-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev --host 0.0.0.0 --port 3100",
+    "build": "nuxt build",
+    "preview": "nuxt preview --host 0.0.0.0 --port 3100"
+  },
+  "dependencies": {
+    "nuxt": "^4.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

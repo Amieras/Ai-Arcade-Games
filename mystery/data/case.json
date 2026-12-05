@@ -1,0 +1,17 @@
+{
+  "title": "The Last Light at Blackthorn Hall",
+  "suspects": [
+    {"id":"s1","name":"Evelyn Vale","role":"Estate owner","voice":"Precise, guarded and formal","alibi":"Reading in the east library","knows":["The conservatory clock stopped at 9:10"],"hides":["She argued with the victim about the will"]},
+    {"id":"s2","name":"Dr. Rowan Finch","role":"Family physician","voice":"Measured and clinical","alibi":"In the study reviewing notes","knows":["The victim had a rare allergy"],"hides":["He misplaced his medical bag"]},
+    {"id":"s3","name":"Mara Quinn","role":"Head gardener","voice":"Blunt and observant","alibi":"In the greenhouse","knows":["The west door was muddy"],"hides":["She borrowed the conservatory key"]},
+    {"id":"s4","name":"Theo Wren","role":"Personal secretary","voice":"Nervous and overly helpful","alibi":"Sorting letters in the office","knows":["A letter was removed from the desk"],"hides":["He forged a date on a letter"]},
+    {"id":"s5","name":"Silas Grey","role":"Chef","voice":"Warm but defensive","alibi":"Preparing supper in the kitchen","knows":["The silver service was moved"],"hides":["He heard a quarrel near the conservatory"]}
+  ],
+  "rooms": [
+    {"id":"r1","name":"Conservatory","clues":[{"id":"c1","text":"A stopped clock reads 9:10 and its glass is cracked."},{"id":"c2","text":"A damp footprint leads toward the west passage."}]},
+    {"id":"r2","name":"East Library","clues":[{"id":"c3","text":"A torn corner of a will is caught beneath the writing desk."}]},
+    {"id":"r3","name":"Greenhouse","clues":[{"id":"c4","text":"Fresh soil is scattered beside a spare key hook."}]},
+    {"id":"r4","name":"Kitchen","clues":[{"id":"c5","text":"A clean serving tray has a faint bitter-almond scent."},{"id":"c6","text":"The supper ledger records a missing vial."}]}
+  ],
+  "weapons":[{"id":"w1","name":"Poisoned cordial"},{"id":"w2","name":"Brass candlestick"},{"id":"w3","name":"Letter opener"}]
+}

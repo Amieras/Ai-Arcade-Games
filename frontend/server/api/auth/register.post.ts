@@ -1,0 +1,1 @@
+export default defineEventHandler(async e=>{const b=await readBody(e);const config=useRuntimeConfig(e);const r=await $fetch.raw('/auth/register',{baseURL:config.gatewayUrl,method:'POST',body:b});for(const c of r.headers.getSetCookie()) appendResponseHeader(e,'set-cookie',c);return r._data})

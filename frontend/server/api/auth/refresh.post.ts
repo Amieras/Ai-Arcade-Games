@@ -1,0 +1,1 @@
+export default defineEventHandler(async e=>{const config=useRuntimeConfig(e);const r=await $fetch.raw('/auth/refresh',{baseURL:config.gatewayUrl,method:'POST',headers:{cookie:e.node.req.headers.cookie||''}});for(const c of r.headers.getSetCookie()) appendResponseHeader(e,'set-cookie',c);return r._data})
